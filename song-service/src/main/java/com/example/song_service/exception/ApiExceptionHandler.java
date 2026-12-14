@@ -51,8 +51,8 @@ public class ApiExceptionHandler {
 
     @ExceptionHandler(HttpMediaTypeNotSupportedException.class)
     public ResponseEntity<ErrorResponseDto> handleUnsupportedMediaType(HttpMediaTypeNotSupportedException exception) {
-        return ResponseEntity.status(HttpStatus.UNSUPPORTED_MEDIA_TYPE)
-                .body(new ErrorResponseDto("Unsupported media type", "415"));
+        return ResponseEntity.badRequest()
+                .body(new ErrorResponseDto("Unsupported media type", "400"));
     }
 
     @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
