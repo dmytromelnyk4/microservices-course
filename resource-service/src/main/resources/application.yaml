@@ -2,11 +2,10 @@ spring:
   application:
     name: resource-service
   datasource:
-    url: jdbc:postgresql://localhost:5433/resource-db
-    username: postgres
-    password: postgres
-  jpa:
-    hibernate:
-      ddl-auto: update
+    url: "${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/resource-db}"
+    username: "${SPRING_DATASOURCE_USERNAME:postgres}"
+    password: "${SPRING_DATASOURCE_PASSWORD:postgres}"
 song-service:
-  base-url: http://localhost:8081
+  base-url: "${SONG_SERVICE_URL:http://localhost:8081}"
+server:
+  port: "${SERVER_PORT:8080}"

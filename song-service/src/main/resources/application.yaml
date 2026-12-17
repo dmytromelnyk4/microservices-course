@@ -2,16 +2,13 @@ spring:
   application:
     name: song-service
   datasource:
-    url: jdbc:postgresql://localhost:5434/song-db
-    username: postgres
-    password: postgres
-  jpa:
-    hibernate:
-      ddl-auto: update
+    url: "${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5434/song-db}"
+    username: "${SPRING_DATASOURCE_USERNAME:postgres}"
+    password: "${SPRING_DATASOURCE_PASSWORD:postgres}"
   jackson:
     deserialization:
       accept-float-as-int: false
     mapper:
       allow-coercion-of-scalars: false
 server:
-  port: 8081
+  port: "${SERVER_PORT:8081}"
