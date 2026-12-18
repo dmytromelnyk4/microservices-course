@@ -2,9 +2,9 @@ services:
   resource-db:
     image: postgres:17-alpine
     environment:
-      POSTGRES_DB: ${RESOURCE_DB_NAME:-resource-db}
-      POSTGRES_USER: ${RESOURCE_DB_USER:-postgres}
-      POSTGRES_PASSWORD: ${RESOURCE_DB_PASSWORD:-postgres}
+      POSTGRES_DB: ${RESOURCE_DB_NAME:?Set RESOURCE_DB_NAME in .env}
+      POSTGRES_USER: ${RESOURCE_DB_USER:?Set RESOURCE_DB_USER in .env}
+      POSTGRES_PASSWORD: ${RESOURCE_DB_PASSWORD:?Set RESOURCE_DB_PASSWORD in .env}
     ports:
       - "${RESOURCE_DB_HOST_PORT:-5433}:5432"
     volumes:
@@ -13,9 +13,9 @@ services:
   song-db:
     image: postgres:17-alpine
     environment:
-      POSTGRES_DB: ${SONG_DB_NAME:-song-db}
-      POSTGRES_USER: ${SONG_DB_USER:-postgres}
-      POSTGRES_PASSWORD: ${SONG_DB_PASSWORD:-postgres}
+      POSTGRES_DB: ${SONG_DB_NAME:?Set SONG_DB_NAME in .env}
+      POSTGRES_USER: ${SONG_DB_USER:?Set SONG_DB_USER in .env}
+      POSTGRES_PASSWORD: ${SONG_DB_PASSWORD:?Set SONG_DB_PASSWORD in .env}
     ports:
       - "${SONG_DB_HOST_PORT:-5434}:5432"
     volumes:
@@ -26,10 +26,10 @@ services:
       context: ./resource-service
       dockerfile: Dockerfile
     environment:
-      SPRING_DATASOURCE_URL: ${RESOURCE_DB_URL:-jdbc:postgresql://resource-db:5432/resource-db}
-      SPRING_DATASOURCE_USERNAME: ${RESOURCE_DB_USER:-postgres}
-      SPRING_DATASOURCE_PASSWORD: ${RESOURCE_DB_PASSWORD:-postgres}
-      SONG_SERVICE_URL: ${SONG_SERVICE_URL:-http://song-service:8081}
+      SPRING_DATASOURCE_URL: ${RESOURCE_DB_URL:?Set RESOURCE_DB_URL in .env}
+      SPRING_DATASOURCE_USERNAME: ${RESOURCE_DB_USER:?Set RESOURCE_DB_USER in .env}
+      SPRING_DATASOURCE_PASSWORD: ${RESOURCE_DB_PASSWORD:?Set RESOURCE_DB_PASSWORD in .env}
+      SONG_SERVICE_URL: ${SONG_SERVICE_URL:?Set SONG_SERVICE_URL in .env}
       SERVER_PORT: 8080
     ports:
       - "${RESOURCE_SERVICE_HOST_PORT:-8080}:8080"
@@ -42,9 +42,9 @@ services:
       context: ./song-service
       dockerfile: Dockerfile
     environment:
-      SPRING_DATASOURCE_URL: ${SONG_DB_URL:-jdbc:postgresql://song-db:5432/song-db}
-      SPRING_DATASOURCE_USERNAME: ${SONG_DB_USER:-postgres}
-      SPRING_DATASOURCE_PASSWORD: ${SONG_DB_PASSWORD:-postgres}
+      SPRING_DATASOURCE_URL: ${SONG_DB_URL:?Set SONG_DB_URL in .env}
+      SPRING_DATASOURCE_USERNAME: ${SONG_DB_USER:?Set SONG_DB_USER in .env}
+      SPRING_DATASOURCE_PASSWORD: ${SONG_DB_PASSWORD:?Set SONG_DB_PASSWORD in .env}
       SERVER_PORT: 8081
     ports:
       - "${SONG_SERVICE_HOST_PORT:-8081}:8081"
